@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+header, footer {
+  background: #2e7d32;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.media img {
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Tablas con animación fila por fila */
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.table-wrap th, .table-wrap td {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.table-wrap tbody tr {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.8s ease;
+}
+
+.table-wrap tbody tr.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Animaciones clave */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Secciones con efecto de zoom al aparecer */
+section {
+  opacity: 0;
+  transform: scale(0.95) translateY(40px);
+  transition: all 1s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Imágenes con zoom suave */
+.media img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.media img.visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.media img:hover {
+  transform: scale(1.05);
+}
+
+/* Tablas con aparición fila por fila y zoom */
+.table-wrap tbody tr {
+  opacity: 0;
+  transform: scale(0.95) translateX(-20px);
+  transition: all 0.8s ease;
+}
+
+.table-wrap tbody tr.visible {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+#forest {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* detrás del contenido */
+  background: #e6f7f1; /* color base del cielo */
+}
